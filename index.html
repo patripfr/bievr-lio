@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps">
+  <meta name="keywords" content="BIEVR-LIO, LiDAR, Inertial, Odometry, Voxel Maps, LIO, Robustness, Bump-Image, BIEVR, Voxel, Maps">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIEVR-LIO</title>
+  <link rel="icon" type="image/png" href="./static/images/favicon.png">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="./static/images/favicon.png?v=2" type="image/png" sizes="256x256">
+  <link rel="shortcut icon" href="./favicon.ico?v=2">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <figure class="image" style="max-width: 320px; margin: 0 auto 1.5rem;">
+            <img decoding="sync" src="./static/images/bievr_logo.png"
+                 alt="BIEVR-LIO logo"
+                 loading="eager"
+                 onerror="this.onerror=null;this.src='./static/images/favicon.svg';">
+          </figure>
+          <h1 class="title is-1 publication-title">
+BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://patripfr.github.io">Patrick Pfreundschuh</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.turcantuna.com">Turcan Tuna</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/legentilcedric/">Cedric Le Gentil</a><sup>3</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/roland-siegwart-85466912/">Roland Siegwart</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://cesarcadena.ethz.ch">Cesar Cadena</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://helenol.com/">Helen Oleynikova</a><sup>1,3</sup>,
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Autonomous Systems Lab, ETH Zurich,</span>
+            <span class="author-block"><sup>2</sup>Robotic Systems Lab, ETH Zurich</span>
+            <span class="author-block"><sup>3</sup>Mobile Robotics Lab, ETH Zurich</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2604.14421"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2604.14421"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=TsDJOdthhNk"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/ethz-asl/bievr-lio"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Highlight image. -->
+    <div class="columns is-centered" style="margin-bottom: 2rem;">
+      <div class="column is-four-fifths">
+        <figure>
+          <img decoding="sync" src="./static/images/highlight_wide.png"
+              alt="BIEVR-LIO highlight — robust odometry in challenging environments"
+              style="width: 100%; border-radius: 8px;">
+        </figure>
+      </div>
+    </div>
+    <!--/ Highlight image. -->
+
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          Reliable odometry is essential for mobile robots as they increasingly enter more challenging environments, which often contain little information to constrain point cloud registration, resulting in degraded LiDAR–Inertial Odometry (LIO) accuracy or even divergence.
+To address this, we present BIEVR-LIO, a novel approach designed specifically to exploit subtle variations in the available geometry for improved robustness. 
+We propose a high-resolution map representation that stores surfaces as voxel-wise oriented height images. This representation can directly be used for registration without the calculation of intermediate geometric primitives while still supporting efficient updates. 
+Since informative geometry is often sparsely distributed in the environment, we further propose a map-informed point sampling strategy to focus registration on geometrically informative regions, improving robustness in uninformative environments while reducing computational cost compared to global high-resolution sampling.
+Experiments across multiple sensors, platforms, and environments demonstrate state-of-the-art performance in well-constrained scenes and substantial improvements in challenging scenarios where baseline methods diverge. Additionally, we demonstrate that the fine-grained geometry captured by BIEVR-LIO can be used for downstream tasks such as elevation mapping for robot locomotion.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+
+
+    <!-- Paper video. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/TsDJOdthhNk?rel=0&amp;showinfo=0"
+                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    <!--/ Paper video. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Bump-Image-Enhanced Voxel Representation (BIEVR)</h2>
+    <div class="columns is-centered">
+
+      <!-- Projection -->
+      <div class="column bievr-tile">
+        <h2 class="title is-4">Projection</h2>
+        <figure class="pipeline-image-wrapper">
+          <img decoding="sync" src="./static/gifs/projection.gif"
+              alt="LiDAR points being projected onto the voxel image plane"
+              class="pipeline-image">
+        </figure>
+        <p class="content">
+          Inside each voxel (0.5m), we iteratively calculate a dominant plane using point covariance.
+          Based on the footprint of the voxel's corner on this plane, we define a local image coordinate system with pixels of 5cm.
+          Each incoming LiDAR point is then projected onto its voxel's oriented image plane.
+        </p>
+      </div>
+      <!--/ Projection -->
+
+      <!-- Oriented Height Image -->
+      <div class="column bievr-tile">
+        <h2 class="title is-4">Oriented Height Image</h2>
+        <figure class="pipeline-image-wrapper">
+          <img decoding="sync" src="./static/images/heightmap.png"
+              alt="Oriented height image of a voxel surface"
+              class="pipeline-image">
+        </figure>
+        <p class="content">
+          The points' height above the plane is stored in the corresponding pixels using a distance-weighted averaging scheme, accumulating a high-resolution height image of the local surface across multiple scans.
+        </p>
+      </div>
+      <!--/ Oriented Height Image -->
+    </div>
+
+    <div class="columns is-centered">
+
+      <!-- 3D Surface stored in 2D -->
+      <div class="column bievr-tile">
+        <h2 class="title is-4">3D Surface stored in 2D</h2>
+        <figure class="pipeline-image-wrapper">
+          <img decoding="sync" src="./static/gifs/pulse.gif"
+              alt="3D surface geometry stored as a 2D height image"
+              class="pipeline-image">
+        </figure>
+        <p class="content">
+          By only storing the deviation from the dominant plane per pixel, BIEVR
+          encodes rich 3D geometry in a compact 2D image at high resolution without assuming a specific geometric primitive, which enables the representation of subtle details.
+        </p>
+      </div>
+      <!--/ 3D Surface stored in 2D -->
+
+      <!-- Registration -->
+      <div class="column bievr-tile">
+        <h2 class="title is-4">Registration</h2>
+        <figure class="pipeline-image-wrapper">
+          <img decoding="sync" src="./static/gifs/registration.gif"
+              alt="Height-residual registration against the BIEVR map"
+              class="pipeline-image">
+        </figure>
+        <p class="content">
+          The BIEVR representation can directly be used for scan-to-map registration.
+          We minimize the difference between each input
+          point's height above the image plane and the stored pixel value.
+          The resulting Jacobians combine a normal-direction term (similar to
+          point-to-plane ICP) with two additional gradient directions from the
+          height image, recovering constraints in directions that are unobservable
+          under classical point-to-plane alignment.
+        </p>
+      </div>
+      <!--/ Registration -->
+    </div>
+
+    <!-- Map-Informed Sampling -->
+    <div class="columns is-centered" style="margin-top: 2.5rem;">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Map-Informed Point Sampling</h2>
+        <p class="content has-text-justified">
+          To effectively exploit the geometric cues encoded in BIEVR during registration, sampling must be dense enough to capture the local surface variations. 
+          However, uniform high-resolution sampling is computationally expensive and often unnecessary, as many regions of the environment are flat and uninformative.
+          We thus score each voxel by its <strong>Mean Image
+          Distance (MID)</strong> and use a dual-resolution strategy: dense sampling (0.1&nbsp;m) in the
+          highest-scoring voxels, coarse sampling (0.5&nbsp;m) elsewhere.
+        </p>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+
+      <!-- Informative voxel -->
+      <div class="column bievr-tile">
+        <h2 class="title is-4">Informative Voxel</h2>
+        <figure class="pipeline-image-wrapper">
+          <img decoding="sync" src="./static/images/sampling_bump.png"
+              alt="Dense sampling in an informative, non-planar voxel"
+              class="pipeline-image">
+        </figure>
+        <p class="content">
+          A voxel with high MID contains rich geometric detail that generates
+          informative registration Jacobians beyond the planar component.
+          Multiple points are retained at a higher resolution to fully exploit these cues.
+        </p>
+      </div>
+
+      <!-- Uninformative voxel -->
+      <div class="column bievr-tile">
+        <h2 class="title is-4">Uninformative Voxel</h2>
+        <figure class="pipeline-image-wrapper">
+          <img decoding="sync" src="./static/images/sampling_flat.png"
+              alt="Sparse sampling in a flat, uninformative voxel"
+              class="pipeline-image">
+        </figure>
+        <p class="content">
+          Flat voxels with low MID only provide a planar constraint. Thus, only a single point is kept, reducing computational
+          cost without discarding meaningful information.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="columns is-centered" style="margin-top: 0.5rem;">
+      <div class="column is-full-width">
+        <figure style="margin-bottom: 1rem;">
+          <img decoding="sync" src="./static/images/sampling_result.jpg"
+              alt="Map-informed sampling result in a metro tunnel"
+              style="width: 100%; border-radius: 8px;">
+        </figure>
+        <p class="content has-text-justified">
+          Map-informed sampling in the Shield1 metro-tunnel sequence. Dense points
+          (orange) concentrate on geometrically salient regions such as the track bed, edges and corners, while sparse points (green) cover less detailed surfaces
+          like the ceiling and floor. Compared to uniform high-resolution sampling,
+          this strategy reduces the number of registration points
+          while improving accuracy by focusing computation on relevant areas.
+        </p>
+      </div>
+    </div>
+    <!--/ Map-Informed Sampling -->
+
+    <!-- Pipeline Overview -->
+    <div class="columns is-centered" style="margin-top: 2rem;">
+      <div class="column is-full-width">
+        <h2 class="title is-3">System Overview</h2>
+        <div class="content has-text-justified">
+          <figure style="margin-bottom: 1.5rem;">
+            <img decoding="sync" src="./static/images/pipeline.png"
+                alt="BIEVR-LIO system pipeline overview"
+                style="width: 100%;">
+          </figure>
+          <p>
+            BIEVR-LIO follows a <strong>loosely-coupled</strong> LiDAR–inertial fusion.
+            IMU measurements are used solely for point-wise scan undistortion and to
+            provide an initial pose estimate via preintegration. 
+            Pose estimation is performed exclusively through scan-to-map registration against the BIEVR map, which decouples it from
+            inertial parameters and thereby removes the need for IMU-specific noise tuning. This makes the system operate robustly across
+            diverse LiDAR and IMU configurations using the same set of parameters, as demonstrated in our experiments.
+          </p>
+          <p>
+            After pose estimation, a separate <strong>sliding-window inertial
+            optimization</strong> estimates velocity, gravity direction, and IMU biases
+            using a fixed 10&nbsp;s window in which gravity and biases are treated as window-constant
+            variables.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Pipeline Overview -->
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-3">Results</h2>
+    <p class="content has-text-justified">
+      BIEVR-LIO achieves robust odometry across a wide range of challengingenvironments,
+      including metro tunnels, open runways, grass fields, and indoor spaces,
+      where competing geometry-based approaches diverge or fail entirely.
+      The system runs in real time on CPU using the same parameter set
+      across all platforms and sensors, with no per-environment tuning.
+      Full numerical benchmarks across five public datasets are available in our
+      <a href="https://arxiv.org/abs/2604.14421">paper</a>.
+    </p>
+
+    <!-- Tunnel -->
+    <div class="columns is-centered" style="margin-top: 1rem;">
+      <div class="column is-full-width">
+        <h2 class="title is-4">Metro Tunnel</h2>
+        <figure style="margin-bottom: 0.5rem;">
+          <img decoding="sync" src="./static/images/tunnel_detail.png"
+              alt="Accumulated point cloud map from a metro tunnel"
+              style="width: 100%; border-radius: 8px;">
+          <img decoding="sync" src="./static/images/tunnel_large.png"
+              alt="Wide view of accumulated point cloud map from a metro tunnel"
+              style="width: 100%; border-radius: 8px; margin-top: 0.5rem;">
+        </figure>
+        <p class="content has-text-justified">
+          Accumulated map from the Shield1 metro-tunnel sequence.
+          The high-resolution BIEVR representation resembles the train bed relief
+          and wall cutouts, that fully constrain the longitudinal
+          tunnel axis and that most methods cannot exploit due to low resolution.
+        </p>
+      </div>
+    </div>
+
+    <!-- Runway -->
+    <div class="columns is-centered" style="margin-top: 1rem;">
+      <div class="column is-full-width">
+        <h2 class="title is-4">Open Runway</h2>
+        <figure style="margin-bottom: 0.5rem;">
+          <img decoding="sync" src="./static/images/runway_detail.png"
+              alt="Accumulated point cloud map from an open runway"
+              style="width: 100%; border-radius: 8px;">
+        </figure>
+        <p class="content has-text-justified">
+          After a full loop around a runway, ground markings remain crisp and
+          well-aligned in the accumulated map, which demonstrates accurate odometry
+          in a flat environment.
+        </p>
+      </div>
+    </div>
+
+    <!-- Downstream tasks -->
+    <div class="columns is-centered" style="margin-top: 2rem;">
+      <div class="column is-full-width">
+        <h2 class="title is-4">Onboard Deployment &amp; Downstream Tasks</h2>
+        <figure style="margin-bottom: 1rem;">
+          <img decoding="sync" src="./static/images/traversal.jpg"
+              alt="Quadruped robot traversing an obstacle using the BIEVR-LIO elevation map"
+              style="width: 100%; border-radius: 8px;">
+        </figure>
+        <p class="content has-text-justified">
+          BIEVR-LIO is efficient enough to run in real time on onboard robot hardware,
+          and its map can be used directly in downstream applications.
+          Here, a quadruped robot uses the BIEVR map as an elevation map for footstep
+          planning, successfully traversing an obstacle of stacked pallets.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{pfreundschuh2026bievr,
+	title        = {BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps},
+	author       = {Pfreundschuh, Patrick and Tuna, Turcan and {Le Gentil}, Cedric and Siegwart, Roland and Cadena, Cesar and Oleynikova, Helen},
+	year         = 2026,
+	journal      = {Robotics: Science and Systems},
+    }
+</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            Theme adapted from <a
+              href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
